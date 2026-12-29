@@ -655,7 +655,6 @@ typescript@npm:^5.0.0:
         'packages/ui/package.json': uiPkgJson,
       });
 
-      const root = JSON.parse(rootPackageJson);
       const core = JSON.parse(corePkgJson);
       const ui = JSON.parse(uiPkgJson);
 
