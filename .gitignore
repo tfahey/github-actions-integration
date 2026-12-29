@@ -1,2 +1,28 @@
 .DS_Store
 .idea
+
+# Node dependencies
+node_modules/
+package-lock.json
+pnpm-lock.yaml
+
+# Test coverage
+coverage/
+.nyc_output/
+test/coverage/
+
+# Build outputs
+dist/
+build/
+
+# IDE
+*.log
+.env
+.env.local
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+Thumbs.db
