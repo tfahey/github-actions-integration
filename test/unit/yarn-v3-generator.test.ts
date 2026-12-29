@@ -12,9 +12,7 @@
  * - Version compatibility matrix (v1-v6)
  */
 
-import { fixtures } from '../helpers/fixtures';
 import { createTempDir, cleanupTempDir, createFileStructure } from '../helpers/mockFileSystem';
-import { validateYarnV3Format, assertValidYAML, detectLockFileFormat } from '../helpers/assertLockFileFormat';
 
 describe('yarn-lock-file-generator-v3.js', () => {
   let tempDir: string;
