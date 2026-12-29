@@ -9,7 +9,7 @@
     "test:coverage": "jest --coverage",
     "test:coverage:report": "jest --coverage && open coverage/lcov-report/index.html",
     "test:debug": "node --inspect-brk node_modules/.bin/jest --runInBand",
-    "test:ci": "jest --coverage --bail --ci --maxWorkers=2",
+    "test:ci": "jest --bail --ci --maxWorkers=2",
     "lint": "eslint . --ext .ts,.js",
     "lint:fix": "eslint . --ext .ts,.js --fix",
     "build": "tsc --noEmit",
