@@ -77,6 +77,21 @@
   ├─ createFileStructure() - Build nested file structures
   └─ withTempDir() - Jest helper wrapper
 
+✓ test/helpers/mockProcessEnv.ts (70+ lines) ← NEW
+  ├─ MockProcessEnv class for environment variable mocking
+  ├─ set() / setMultiple() - Set environment variables
+  ├─ get() / has() - Check environment variables
+  ├─ restore() - Restore to original state
+  └─ withMockEnv() - Jest helper wrapper
+
+✓ test/helpers/assertLockFileFormat.ts (200+ lines) ← NEW
+  ├─ assertValidYAML() - Validate YAML syntax
+  ├─ assertHasRequiredFields() - Check required fields
+  ├─ detectLockFileFormat() - Auto-detect format (v2, v3, pnpm)
+  ├─ validateYarnV2Format() - v2-specific validation
+  ├─ validateYarnV3Format() - v3-specific validation
+  └─ assertLockFileFormat() - Format-aware assertion
+
 ✓ test/unit/setup.test.ts
   └─ Verifies test framework is working correctly
 ```
@@ -94,7 +109,9 @@ test/
 │  └─ pnpm-workspace.yaml
 ├─ helpers/
 │  ├─ fixtures.ts             # Fixture loader + sample data
-│  └─ mockFileSystem.ts        # File I/O mocking
+│  ├─ mockFileSystem.ts        # File I/O mocking
+│  ├─ mockProcessEnv.ts        # Environment variable mocking ← NEW
+│  └─ assertLockFileFormat.ts  # Lock file format validation ← NEW
 ├─ unit/                       # Unit tests (Phase 1B-D)
 │  ├─ setup.test.ts           # Framework verification
 │  ├─ yarn-v2-generator.test.ts
@@ -107,6 +124,29 @@ test/
 └─ regression/                 # Regression tests (Phase 1F)
    ├─ npmrc-crash-bug.test.ts
    └─ version-boundaries.test.ts
+```
+
+---
+
+### CI/CD Configuration
+
+```
+✓ .github/workflows/test.yml (120+ lines) ← NEW
+  ├─ Runs on: main, test-framework-setup, oop-refactoring branches
+  ├─ Triggers: push and pull_request
+  ├─ Matrix: Node 18.x and 20.x
+  ├─ Jobs:
+  │  ├─ test: Run tests & coverage
+  │  ├─ coverage-check: Verify thresholds met
+  │  ├─ lint-and-build: Linter & type checking
+  │  └─ all-checks-pass: Gate keeper job
+  ├─ Features:
+  │  ├─ Concurrency control (cancel old runs)
+  │  ├─ Codecov integration
+  │  ├─ PR coverage comments
+  │  ├─ Fail on coverage drop
+  │  └─ Comprehensive logging
+  └─ All gates must pass before merge
 ```
 
 ---

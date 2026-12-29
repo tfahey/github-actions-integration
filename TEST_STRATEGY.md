@@ -221,10 +221,10 @@ Recommended: Jest + TypeScript
 ├─ Not recommended: Mocha (requires more config)
 
 Test Structure:
-├─ __tests__/unit/ - Isolated function tests
-├─ __tests__/integration/ - Multi-component workflows
-├─ __tests__/e2e/ - Real file I/O, actual yarn lock files
-└─ __tests__/fixtures/ - Test data (lock files, package.json samples)
+├─ test/unit/ - Isolated function tests
+├─ test/integration/ - Multi-component workflows
+├─ test/regression/ - Regression and edge case tests
+└─ test/fixtures/ - Test data (lock files, package.json samples)
 ```
 
 ### Mock Strategy
@@ -273,12 +273,14 @@ Tasks:
    ├─ Module paths
    └─ Reporters (json, html)
 
-3. Create __tests__/fixtures/
-   ├─ package.json.samples (v1, v2, v3, v4, v5, v6)
-   ├─ package-lock.json
-   ├─ pnpm-lock.yaml
-   ├─ pnpm-workspace.yaml
-   └─ yarn.lock.expected (v2, v3 formats)
+3. Create test/fixtures/
+   ├─ package-lock.json (npm lock file sample)
+   ├─ pnpm-lock.yaml (pnpm lock file sample)
+   ├─ pnpm-workspace.yaml (pnpm workspace config)
+   ├─ yarn-lock-v2.expected (expected v2 generator output)
+   └─ yarn-lock-v3.expected (expected v3 generator output)
+   
+   Note: package.json.samples defined as objects in test/helpers/fixtures.ts
 
 4. Create test helper utilities
    ├─ mockFileSystem.ts
