@@ -10,8 +10,8 @@
  * - CLI interface
  */
 
-import { fixtures, samplePackageJsons } from '../helpers/fixtures';
-import { createTempDir, cleanupTempDir, writeTempFile, createFileStructure } from '../helpers/mockFileSystem';
+import { fixtures } from '../helpers/fixtures';
+import { createTempDir, cleanupTempDir, createFileStructure } from '../helpers/mockFileSystem';
 import { validateYarnV2Format, assertValidYAML, detectLockFileFormat } from '../helpers/assertLockFileFormat';
 
 describe('yarn-lock-file-generator-v2.js', () => {
@@ -31,7 +31,7 @@ describe('yarn-lock-file-generator-v2.js', () => {
     test('should correctly identify Yarn v1.x (Classic)', () => {
       // Version detection logic: grep 'yarn' package.json | grep -oE '[0-9]' | head -n 1
       const packageJson = JSON.stringify({ yarn: '1.22.19' });
-      const match = packageJson.match(/yarn["\']?\s*:\s*["']?(\d+)/);
+      const match = packageJson.match(/yarn["']?\s*:\s*["']?(\d+)/);
       const version = match ? parseInt(match[1], 10) : NaN;
 
       expect(version).toBe(1);
@@ -40,7 +40,7 @@ describe('yarn-lock-file-generator-v2.js', () => {
 
     test('should correctly identify Yarn v2.x (Berry)', () => {
       const packageJson = JSON.stringify({ yarn: '2.4.3' });
-      const match = packageJson.match(/yarn["\']?\s*:\s*["']?(\d+)/);
+      const match = packageJson.match(/yarn["']?\s*:\s*["']?(\d+)/);
       const version = match ? parseInt(match[1], 10) : NaN;
 
       expect(version).toBe(2);
@@ -56,7 +56,7 @@ describe('yarn-lock-file-generator-v2.js', () => {
       ];
 
       malformedVersions.forEach((versionStr) => {
-        const match = versionStr.match(/yarn["\']?\s*:\s*["']?([^\s"']+)/);
+        const match = versionStr.match(/yarn["']?\s*:\s*["']?([^\s"']+)/);
         if (match) {
           const version = match[1].match(/\d+/);
           if (version) {
@@ -151,12 +151,6 @@ describe('yarn-lock-file-generator-v2.js', () => {
     });
 
     test('should handle nested workspace structures', async () => {
-      const nestedStructure = {
-        'package.json': JSON.stringify({
-          workspaces: ['packages/*/sub/*', 'apps/*'],
-        }),
-      };
-
       // The pattern should support nested glob patterns
       const pattern = 'packages/*/sub/*';
       expect(pattern).toMatch(/\*/);

@@ -77,8 +77,6 @@ export async function createFileStructure(
   baseDir: string,
   structure: MockFileSystemEntry
 ): Promise<void> {
-  const promises: Promise<void>[] = [];
-
   async function createStructure(dir: string, entry: MockFileSystemEntry): Promise<void> {
     for (const [key, value] of Object.entries(entry)) {
       const filepath = path.join(dir, key);

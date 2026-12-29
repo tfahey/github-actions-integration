@@ -4,7 +4,7 @@
  */
 
 export class MockProcessEnv {
-  private originalEnv: NodeJS.ProcessEnv;
+  private originalEnv: Record<string, string | undefined>;
 
   constructor() {
     this.originalEnv = { ...process.env };

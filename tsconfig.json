@@ -25,6 +25,6 @@
       "@helpers/*": ["./__tests__/helpers/*"]
     }
   },
-  "include": ["helper/**/*.js", "__tests__/**/*.ts", "src/**/*.ts"],
+  "include": ["helper/**/*.js", "src/**/*.ts", "test/**/*.ts", "jest.config.ts"],
   "exclude": ["node_modules", "dist", "coverage"]
 }
